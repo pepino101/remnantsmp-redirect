@@ -1,1 +1,10 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Not found</title><p>Not found</p><script>if(location.pathname==="/")location.replace("https://www.remnantsmp.com/"+location.search+location.hash)</script></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Not found</title><p>Not found</p><script>
+const base="https://www.remnantsmp.com/",path=location.pathname;
+if(path==="/")location.replace(base+location.search+location.hash);
+else if(location.origin==="https://remnantsmp.com"&&/^\/[a-z0-9_-]{1,80}\/?$/i.test(path)){
+  const target=base+path.slice(1);
+  fetch(target,{method:"HEAD",credentials:"omit",redirect:"error",cache:"no-store",referrerPolicy:"no-referrer"}).then(r=>{
+    if(r.ok&&r.headers.get("Content-Type")?.startsWith("text/html"))location.replace(target+location.hash)
+  }).catch(()=>{});
+}
+</script></html>
